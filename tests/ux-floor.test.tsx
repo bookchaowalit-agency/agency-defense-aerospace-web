@@ -30,9 +30,10 @@ describe('UX floor', () => {
   });
 
   it('uses Thai nav labels that match the section headings', () => {
-    const html = renderToString(<Home />);
-    for (const label of ['ขอบเขต', 'ความพร้อม', 'บริการ']) expect(html).toContain(`>${label}</`);
-    expect(html).not.toMatch(/>Scope</);
+    // Check the main menu only: the flow diagram further down has an English step named Scope.
+    const nav = renderToString(<Home />).match(/<nav aria-label="เมนูหลัก">.*?<\/nav>/)?.[0] ?? '';
+    for (const label of ['ขอบเขต', 'ความพร้อม', 'บริการ']) expect(nav).toContain(`>${label}</`);
+    expect(nav).not.toMatch(/>Scope</);
   });
 
   it('gives each readiness state a next step without inviting an inquiry before the gate opens', () => {
