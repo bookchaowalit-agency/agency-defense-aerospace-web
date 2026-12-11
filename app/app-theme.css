@@ -1,0 +1,25 @@
+/*
+ * Defense & Aerospace visual world (slate / olive / authorization red), expressed in the design-floor token names.
+ * Loaded after design-floor/tokens.css, which stays an unchanged copy (ADR-0007).
+ */
+
+:root {
+  --color-bg: #1b2521;
+  --color-surface: #27352d;
+  --color-fg: #edf0df;
+  --color-fg-muted: #b1b9a9;
+  --color-accent: #d36c5d;
+  --color-accent-fg: #1b2521;
+  --color-border: #4e5d51;
+  --color-focus: #d36c5d;
+
+  /* next/font/local exposes the renamed Noto faces as these variables. */
+  --font-sans: var(--font-sans-thai), Arial, sans-serif;
+  --font-serif: var(--font-serif-thai), Georgia, "Times New Roman", serif;
+  /* The original mono stack for Latin; Thai glyphs the monospace font lacks fall through to the Thai face
+     after it, not to an OS font. */
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace, var(--font-sans-thai);
+  /* 2026-11-18 review: focus ring/lines >= 3:1 on --bg; accent as text >= 4.5:1 on --bg and --panel. */
+  --focus: #d36c5d;
+  --accent-text: #da8477;
+}
