@@ -45,77 +45,111 @@ function Artifact() {
   }
 }
 
+// Home page as a mission brief: one narrow document between two release banners, numbered
+// paragraphs (situation, mission, tasking, execution) and an end-of-brief authorization block.
 export default function HomePage() {
   const readiness = readinessCopy(site.status);
   // Widened so the same page compiles for every vertical, whatever its status literal.
   const locked = (site.status as AgencyStatus) === 'locked';
   const servicePath = `/services/${pseoService.slug}`;
+  const briefNo = String(site.number).padStart(2, '0');
 
   return (
-    <div className={`site-shell archetype-${site.design.archetype}`} data-site={site.slug}>
-      <header className="site-header">
+    <div className={`site-shell archetype-${site.design.archetype} brief-shell`} data-site={site.slug}>
+      <p className="brief-banner" lang="en"><span>PUBLIC RELEASE</span><span aria-hidden="true">{'//'}</span><span>SHOWCASE BRIEF</span></p>
+      <header className="site-header brief-header">
         <a className="brand" href="#top">
-          <span className="brand-mark" aria-hidden="true">{String(site.number).padStart(2, '0')}</span>
+          <span className="brand-mark" aria-hidden="true">{briefNo}</span>
           <span><strong>{site.name}</strong><small>{site.thaiName}</small></span>
         </a>
         <nav aria-label="เมนูหลัก"><a href="#offer">ขอบเขต</a><a href="#readiness">ความพร้อม</a><Link href={servicePath}>บริการ</Link></nav>
       </header>
 
-      <main id="main-content" className="site-main">
-        <section id="top" className="hero">
-          <div className="hero-copy">
+      <main id="main-content" className="brief-main">
+        <article className="brief-doc">
+          <div id="top" className="brief-head">
+            <div className="brief-ref" lang="en"><span>BRIEF NO. {briefNo}</span><span>REV A</span></div>
+            <dl className="brief-fields">
+              <div><dt>สำหรับใคร</dt><dd>{site.buyer}</dd></div>
+              <div><dt>เริ่มจาก</dt><dd>{site.offer}</dd></div>
+              <div><dt>สถานะ</dt><dd>{readiness.label}</dd></div>
+            </dl>
             <h1><LangText text={site.promise} /></h1>
-            <p className="hero-thesis"><LangText text={site.design.thesis} /></p>
+            <p className="brief-thesis"><LangText text={site.design.thesis} /></p>
             <div className="hero-actions">
               <a className="primary-link" href="#offer">{site.cta}<span className="link-mark" aria-hidden="true" /></a>
               {locked ? <span className="status-badge">ยังไม่เปิดรับงาน</span> : null}
             </div>
-            {/* No portfolio link here: the readiness note below holds the page's one link to it (pSEO plan). */}
+            {/* No portfolio link here: the authorization block below holds the page's one link to it (pSEO plan). */}
             {locked ? <p className="locked-note">{site.fit}</p> : null}
             <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
           </div>
-          <div className="hero-art">
+
+          <figure className="brief-encl">
+            <span className="brief-encl-tag" lang="en">ENCL. A</span>
             <Artifact />
-            <p className="artifact-caption" lang="en">{site.design.artifactCaption}</p>
-          </div>
-        </section>
+            <figcaption className="artifact-caption" lang="en">{site.design.artifactCaption}</figcaption>
+          </figure>
 
-        <section className="signal-row" aria-label="ขอบเขตของ vertical">
-          <div><span>สำหรับใคร</span><strong>{site.buyer}</strong></div>
-          <div><span>เริ่มจาก</span><strong>{site.offer}</strong></div>
-          <div><span>สถานะ</span><strong>{readiness.label}</strong></div>
-        </section>
+          <section className="brief-para" aria-labelledby="brief-situation">
+            <span className="brief-num" aria-hidden="true">1.</span>
+            <div>
+              <p className="brief-tag" lang="en">SITUATION</p>
+              <h2 id="brief-situation">โจทย์ที่ต้องทำให้เห็นชัด</h2>
+              <p className="brief-body">{site.problem}</p>
+            </div>
+          </section>
 
-        <section className="story-section">
-          <div><h2>โจทย์ที่ต้องทำให้เห็นชัด</h2></div>
-          <p>{site.problem}</p>
-        </section>
+          <section id="offer" className="brief-para" aria-labelledby="brief-mission">
+            <span className="brief-num" aria-hidden="true">2.</span>
+            <div>
+              <p className="brief-tag" lang="en">MISSION</p>
+              <h2 id="brief-mission">{site.offer}</h2>
+              <p className="brief-body">{site.offerDetail}</p>
+            </div>
+          </section>
 
-        <section id="offer" className="offer-section">
-          <div className="offer-intro"><h2>{site.offer}</h2><p>{site.offerDetail}</p></div>
-          <div className="offer-register">
-            <div className="register-row"><span>ขอบเขตตั้งต้น</span><div className="scope-list">{site.scope.map((item) => <strong key={item}><LangText text={item} /></strong>)}</div></div>
-            <div className="register-row"><span>สิ่งที่ต้อง build</span><p>{site.asset}</p></div>
-            <div className="register-row"><span>fit ตอนนี้</span><p>{site.fit}</p></div>
-          </div>
-        </section>
+          <section className="brief-para" aria-labelledby="brief-tasking">
+            <span className="brief-num" aria-hidden="true">3.</span>
+            <div>
+              <p className="brief-tag" lang="en">TASKING</p>
+              <h2 id="brief-tasking">ขอบเขตตั้งต้น</h2>
+              <ol className="brief-tasks">
+                {site.scope.map((item, index) => <li key={item}><span aria-hidden="true">3.{String.fromCharCode(97 + index)}</span><strong><LangText text={item} /></strong></li>)}
+              </ol>
+              <dl className="brief-terms">
+                <div><dt>สิ่งที่ต้อง build</dt><dd>{site.asset}</dd></div>
+                <div><dt>fit ตอนนี้</dt><dd>{site.fit}</dd></div>
+              </dl>
+            </div>
+          </section>
 
-        <section id="flow" className="flow-section" aria-labelledby="flow-title">
+          <section id="flow" className="brief-para flow-section" aria-labelledby="flow-title">
+            <span className="brief-num" aria-hidden="true">4.</span>
+            <div>
+              <p className="brief-tag" lang="en">EXECUTION</p>
+              <h2 id="flow-title">ขั้นตอนทำงาน</h2>
+              <FlowDiagram spec={serviceFlow} ariaLabel={`${site.offer}: ${pseoService.workflow.join(' → ')}`} />
+            </div>
+          </section>
 
-          <h2 id="flow-title">ขั้นตอนทำงาน</h2>
-
-          <FlowDiagram spec={serviceFlow} ariaLabel={`${site.offer}: ${pseoService.workflow.join(' → ')}`} />
-
-        </section>
-
-
-        <section id="readiness" className="readiness-section">
-          <div><h2>สถานะที่พูดได้ตรง ๆ</h2><p>หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p></div>
-          <div className="readiness-note"><strong>{readiness.label}</strong><p>{readiness.note}</p>{/* No inquiry call to action until the readiness gate opens intake (AGENTS.md); point to the portfolio instead. */}<a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a></div>
-        </section>
-
-        <footer className="site-footer"><span>SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+          <section id="readiness" className="brief-auth" aria-labelledby="brief-auth-title">
+            <p className="brief-tag" lang="en">5. AUTHORIZATION</p>
+            <h2 id="brief-auth-title">สถานะที่พูดได้ตรง ๆ</h2>
+            <p className="brief-body">หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p>
+            <div className="readiness-note">
+              <strong>{readiness.label}</strong>
+              <p>{readiness.note}</p>
+              {/* No inquiry call to action until the readiness gate opens intake (AGENTS.md); point to the portfolio instead. */}
+              <a className="readiness-link" href={portfolioHref}>ดูทั้ง 14 กลุ่มงาน <span aria-hidden="true">↗</span></a>
+            </div>
+            <div className="brief-sign" aria-hidden="true" lang="en"><span>RELEASING AUTHORITY</span><span>DATE</span></div>
+          </section>
+        </article>
       </main>
+
+      <p className="brief-banner brief-banner-end" lang="en"><span>END OF BRIEF</span><span aria-hidden="true">{'//'}</span><span>PUBLIC RELEASE</span></p>
+      <footer className="site-footer brief-footer"><span>SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
     </div>
   );
 }

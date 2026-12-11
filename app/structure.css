@@ -1,0 +1,77 @@
+/*
+ * Home page structure: a mission brief (DESIGN.md "Page structure"). Loaded last, after ux-floor.css.
+ * One narrow document between two release banners; numbered paragraphs; an authorization block at the end.
+ * Only home-page classes live here; the service pages keep globals.css.
+ */
+
+.brief-shell { background:
+  linear-gradient(90deg, transparent calc(50% - 470px), color-mix(in srgb, var(--line) 45%, transparent) calc(50% - 470px), color-mix(in srgb, var(--line) 45%, transparent) calc(50% - 469px), transparent calc(50% - 469px), transparent calc(50% + 469px), color-mix(in srgb, var(--line) 45%, transparent) calc(50% + 469px), color-mix(in srgb, var(--line) 45%, transparent) calc(50% + 470px), transparent calc(50% + 470px)),
+  var(--bg); }
+
+/* Release banners, top and bottom, like the marking strip on a brief. */
+.brief-banner { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin: 0; padding: 7px 16px; color: var(--inverse-ink); background: var(--accent); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .14em; line-height: 1.6; text-align: center; }
+.brief-banner-end { margin-top: clamp(48px, 7vw, 88px); }
+
+.brief-header { width: min(100% - 32px, 880px); padding-right: 0; padding-left: 0; border-bottom: 3px double var(--line); }
+
+.brief-main { width: min(100% - 32px, 880px); margin: 0 auto; padding: clamp(28px, 5vw, 56px) 0 0; }
+.brief-doc { padding: clamp(22px, 5vw, 64px); background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--accent); }
+
+/* Brief head: reference line, memo fields, then the promise. */
+.brief-head { padding-bottom: clamp(32px, 5vw, 48px); border-bottom: 1px solid var(--line); }
+.brief-ref { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 12px; color: var(--accent-text, var(--accent)); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .12em; }
+.brief-fields { margin: 0; }
+.brief-fields div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 18px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.brief-fields dt { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.brief-fields dd { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.6; overflow-wrap: anywhere; }
+.brief-head h1 { margin: clamp(30px, 5vw, 46px) 0 0; font-family: var(--sans); font-size: clamp(30px, 4vw, 46px); font-weight: 700; letter-spacing: normal; line-height: 1.35; overflow-wrap: anywhere; }
+.brief-thesis { max-width: 640px; margin: 18px 0 0; color: var(--muted); font-size: 17px; line-height: 1.75; }
+.brief-head .hero-actions { margin-top: 26px; }
+
+/* Enclosure: the hero artifact sits in the brief as an attached figure. */
+.brief-encl { position: relative; margin: clamp(32px, 5vw, 48px) 0 0; padding: 0 0 clamp(32px, 5vw, 48px); border-bottom: 1px solid var(--line); }
+.brief-encl-tag { display: inline-block; margin-bottom: 12px; color: var(--muted); font-family: var(--mono); font-size: 12px; letter-spacing: .12em; }
+.brief-encl .artifact { min-height: 250px; }
+.brief-encl .artifact-caption { max-width: none; margin-top: 14px; }
+
+/* Numbered paragraphs. */
+.brief-para { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 0 12px; padding: clamp(32px, 5vw, 48px) 0; border-bottom: 1px solid var(--line); }
+.brief-para > div { min-width: 0; }
+.brief-num { color: var(--accent-text, var(--accent)); font-family: var(--mono); font-size: 28px; font-weight: 700; line-height: 1.35; }
+.brief-tag { margin: 0; color: var(--accent-text, var(--accent)); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .14em; line-height: 1.6; }
+.brief-doc h2 { margin: 6px 0 0; font-family: var(--sans); font-size: clamp(24px, 3vw, 32px); font-weight: 700; letter-spacing: normal; line-height: 1.35; overflow-wrap: anywhere; }
+.brief-body { max-width: 640px; margin: 14px 0 0; font-size: 17px; line-height: 1.75; overflow-wrap: anywhere; }
+
+/* Tasking: the scope items as lettered sub-paragraphs. */
+.brief-tasks { margin: 20px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.brief-tasks li { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+.brief-tasks li > span { color: var(--muted); font-family: var(--mono); font-size: 13px; }
+.brief-tasks strong { font-size: 18px; font-weight: 600; line-height: 1.6; }
+.brief-terms { margin: 22px 0 0; }
+.brief-terms div { padding: 14px 16px; border-left: 3px solid var(--line); }
+.brief-terms div + div { margin-top: 10px; }
+.brief-terms dt { color: var(--muted); font-size: 13px; line-height: 1.6; }
+.brief-terms dd { margin: 4px 0 0; font-size: 16px; line-height: 1.7; overflow-wrap: anywhere; }
+
+/* Execution: the flow diagram, inside the paragraph grid (overrides the page-wide flow block). */
+.brief-doc .flow-section { display: grid; gap: 0 12px; padding: clamp(32px, 5vw, 48px) 0; border-bottom: 1px solid var(--line); }
+.brief-doc .flow-section h2 { max-width: none; font-size: clamp(24px, 3vw, 32px); line-height: 1.35; }
+.brief-doc .flow-section .fd { margin-top: 18px; }
+
+/* Authorization block: the end of the brief. */
+.brief-auth { margin-top: clamp(32px, 5vw, 48px); padding: clamp(20px, 4vw, 32px); border: 2px solid var(--accent); }
+.brief-auth .readiness-note { margin-top: 22px; }
+.brief-sign { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; margin-top: 34px; color: var(--muted); font-family: var(--mono); font-size: 12px; letter-spacing: .1em; }
+.brief-sign span { padding-top: 8px; border-top: 1px solid var(--muted); }
+
+.brief-footer { width: min(100% - 32px, 880px); margin: 0 auto; padding-bottom: 40px; border-top: 0; }
+
+@media (max-width: 650px) {
+  .brief-header { width: min(100% - 32px, 880px); }
+  .brief-banner { letter-spacing: .08em; }
+  .brief-fields div { grid-template-columns: 1fr; gap: 2px; }
+  .brief-para { grid-template-columns: 1fr; }
+  .brief-num { font-size: 22px; }
+  .brief-tasks li { grid-template-columns: 40px minmax(0, 1fr); }
+  .brief-sign { grid-template-columns: 1fr; gap: 18px; }
+}

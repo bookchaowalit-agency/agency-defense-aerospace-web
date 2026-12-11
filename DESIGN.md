@@ -44,3 +44,13 @@ Vendored `app/design-floor/tokens.css` (header `css-vars` 1.0.0, แก้ไม
 `--accent-text` `#da8477` (สีเน้นเมื่อใช้เป็นตัวอักษร) 5.66:1 บนพื้นหลัง, 4.62:1 บน panel
 
 Dark mode: ไม่มี (visual world นี้มีธีมเดียว) Waivers: ไม่มี
+
+## Page structure
+
+หน้าแรกเป็น mission brief: เอกสารคอลัมน์แคบกลางจอ มีแถบ release สีแดงบนและล่าง (`app/page.tsx`, สไตล์ใน `app/structure.css`)
+
+- หัวเอกสาร: `BRIEF NO. / REV` แล้วช่อง memo สำหรับใคร (buyer) / เริ่มจาก (offer) / สถานะ (readiness label) ต่อด้วย promise (h1), thesis, CTA และลิงก์ service page
+- `ENCL. A`: artifact ของหน้าแรกเป็นเอกสารแนบพร้อม caption
+- ย่อหน้าเลขข้อ: 1. SITUATION (problem), 2. MISSION (`#offer`: offer + offerDetail), 3. TASKING (scope เป็นข้อย่อย 3.a–3.d, asset และ fit เป็นเงื่อนไข), 4. EXECUTION (`#flow`: FlowDiagram)
+- 5. AUTHORIZATION (`#readiness`): กล่องท้ายเอกสาร มี readiness note, ลิงก์ portfolio และเส้นลงนามตกแต่ง
+- Footer อยู่ใต้แถบ `END OF BRIEF`
