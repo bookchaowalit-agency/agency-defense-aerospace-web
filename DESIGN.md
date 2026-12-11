@@ -54,3 +54,13 @@ Dark mode: ไม่มี (visual world นี้มีธีมเดียว
 - ย่อหน้าเลขข้อ: 1. SITUATION (problem), 2. MISSION (`#offer`: offer + offerDetail), 3. TASKING (scope เป็นข้อย่อย 3.a–3.d, asset และ fit เป็นเงื่อนไข), 4. EXECUTION (`#flow`: FlowDiagram)
 - 5. AUTHORIZATION (`#readiness`): กล่องท้ายเอกสาร มี readiness note, ลิงก์ portfolio และเส้นลงนามตกแต่ง
 - Footer อยู่ใต้แถบ `END OF BRIEF`
+
+## Identity (รอบ 2, 2026-12-11)
+
+ไฟล์ `app/identity.css` (โหลดท้ายสุด) และ `components/identity.tsx`
+
+- โลโก้: mission stamp — แพตช์ขอบตัดมุม มีปีกเดลตาไต่ตามวงโคจรและมุมวงเล็บ (SVG)
+- บรีฟกว้างขึ้นจาก 880 เป็น 1040px มีเส้นขอบซ้าย (margin rail) ให้คอลัมน์ไม่ดูแคบ
+- เมนู: รหัสในวงเล็บเหลี่ยม `[ ขอบเขต ]`; ปุ่มหลัก: แผ่นแดงอิฐตัดมุม ตัว mono
+- หัวข้อ section: เลขย่อหน้าเป็นแท็บลูกศรแดงอิฐ, ป้าย SITUATION/MISSION… เป็นแถบกลับสี, h2 มีเส้นประใต้
+- ENCL. A: mission plot — วงระยะ เข็มทิศ เส้นทางไต่ระดับผ่าน waypoint ที่ตั้งชื่อตาม scope และกรอบเส้นประ AUTHORIZATION BOUNDARY กับตรา MISSION ASSURANCE; ไม่มีสถานที่หรือระบบจริง (`aria-hidden`)
