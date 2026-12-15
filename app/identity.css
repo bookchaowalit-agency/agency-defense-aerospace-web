@@ -1,7 +1,7 @@
 /*
  * Identity layer (2026-12-11, DESIGN.md "Identity"). Loaded last.
- * Defense & Aerospace is a mission brief: a notched mission-patch mark, bracketed nav, a notched
- * button, paragraph headings on a brick rail, and a mission plot as the enclosure. The brief widens
+ * Defense & Aerospace is a mission brief: a notched mission-patch mark, bracketed nav,
+ * paragraph headings on a brick rail, and a mission plot as the enclosure. The brief widens
  * from 880px to 1040px with a margin rail so the column no longer reads as a thin strip.
  */
 
@@ -28,11 +28,6 @@
 .brief-header nav a::before { color: var(--accent-text); content: '['; margin-right: 6px; }
 .brief-header nav a::after { color: var(--accent-text); content: ']'; margin-left: 6px; }
 .brief-header nav a:hover { color: var(--accent-text); text-decoration: none; background: var(--olive-deep); }
-
-/* Button: notched corners, brick outline, mono label. */
-.archetype-missionbrief .primary-link { position: relative; padding: 12px 22px; color: var(--olive-deep); background: var(--brick); border: 0; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); font-family: var(--mono); letter-spacing: .04em; }
-.archetype-missionbrief .primary-link:hover { color: var(--olive-deep); background: #e48a7c; }
-.archetype-missionbrief .primary-link:focus-visible { clip-path: none; outline-color: var(--ink); }
 
 /* Headings: the paragraph number becomes a brick chevron tab on the rail; h2 sits on a hairline. */
 .brief-para { grid-template-columns: 64px minmax(0, 1fr); }
@@ -61,9 +56,8 @@
 @media (max-width: 650px) {
   .brief-doc { padding-left: clamp(18px, 5vw, 24px); background: var(--panel); }
   .brief-encl { margin-left: 0; }
-  .brief-num { width: 46px; height: 34px; font-size: 17px; }
+  /* Keep the single column from structure.css: the 64px number rail above would squeeze the workflow. */
+  .brief-para { grid-template-columns: minmax(0, 1fr); }
+  .brief-num { width: 46px; height: 34px; margin-bottom: 10px; font-size: 17px; }
   .def-art text { display: none; }
 }
-
-/* Service pages: same mark. */
-.pseo-brand-mark.def-mark { width: 44px; height: 44px; border-radius: 0; transform: none; }

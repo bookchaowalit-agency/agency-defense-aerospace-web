@@ -1,6 +1,6 @@
 /*
  * Home page structure: a mission brief (DESIGN.md "Page structure"). Loaded last, after ux-floor.css.
- * One narrow document between two release banners; numbered paragraphs; an authorization block at the end.
+ * One narrow document between two banners; numbered paragraphs; an authorization block at the end.
  * Only home-page classes live here; the service pages keep globals.css.
  */
 
@@ -8,7 +8,7 @@
   linear-gradient(90deg, transparent calc(50% - 470px), color-mix(in srgb, var(--line) 45%, transparent) calc(50% - 470px), color-mix(in srgb, var(--line) 45%, transparent) calc(50% - 469px), transparent calc(50% - 469px), transparent calc(50% + 469px), color-mix(in srgb, var(--line) 45%, transparent) calc(50% + 469px), color-mix(in srgb, var(--line) 45%, transparent) calc(50% + 470px), transparent calc(50% + 470px)),
   var(--bg); }
 
-/* Release banners, top and bottom, like the marking strip on a brief. */
+/* Banners, top and bottom, like the marking strip on a brief. */
 .brief-banner { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin: 0; padding: 7px 16px; color: var(--inverse-ink); background: var(--accent); font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .14em; line-height: 1.6; text-align: center; }
 .brief-banner-end { margin-top: clamp(48px, 7vw, 88px); }
 

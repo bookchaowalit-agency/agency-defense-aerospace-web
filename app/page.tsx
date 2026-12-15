@@ -10,7 +10,7 @@ import { FlowDiagram } from '@bookchaowalit/ui-flow-diagram';
 import '@bookchaowalit/ui-flow-diagram/styles.css';
 
 
-// Home page as a mission brief: one narrow document between two release banners, numbered
+// Home page as a mission brief: one narrow document between two banners, numbered
 // paragraphs (situation, mission, tasking, execution) and an end-of-brief authorization block.
 export default function HomePage() {
   const readiness = readinessCopy(site.status);
@@ -21,7 +21,7 @@ export default function HomePage() {
 
   return (
     <div className={`site-shell archetype-${site.design.archetype} brief-shell`} data-site={site.slug}>
-      <p className="brief-banner" lang="en"><span>PUBLIC RELEASE</span><span aria-hidden="true">{'//'}</span><span>SHOWCASE BRIEF</span></p>
+      <p className="brief-banner" lang="en"><span>SHOWCASE BRIEF</span></p>
       <header className="site-header brief-header">
         <a className="brand" href="#top">
           <BrandMark />
@@ -33,7 +33,7 @@ export default function HomePage() {
       <main id="main-content" className="brief-main">
         <article className="brief-doc">
           <div id="top" className="brief-head">
-            <div className="brief-ref" lang="en"><span>BRIEF NO. {briefNo}</span><span>REV A</span></div>
+            <div className="brief-ref" lang="en"><span>BRIEF NO. {briefNo}</span></div>
             <dl className="brief-fields">
               <div><dt>สำหรับใคร</dt><dd>{site.buyer}</dd></div>
               <div><dt>เริ่มจาก</dt><dd>{site.offer}</dd></div>
@@ -113,7 +113,7 @@ export default function HomePage() {
         </article>
       </main>
 
-      <p className="brief-banner brief-banner-end" lang="en"><span>END OF BRIEF</span><span aria-hidden="true">{'//'}</span><span>PUBLIC RELEASE</span></p>
+      <p className="brief-banner brief-banner-end" lang="en"><span>END OF BRIEF</span></p>
       <footer className="site-footer brief-footer"><span>SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
     </div>
   );
