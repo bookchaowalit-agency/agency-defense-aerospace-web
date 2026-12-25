@@ -35,8 +35,8 @@ export default function HomePage() {
           <div id="top" className="brief-head">
             <div className="brief-ref" lang="en"><span>BRIEF NO. {briefNo}</span></div>
             <dl className="brief-fields">
-              <div><dt>สำหรับใคร</dt><dd>{site.buyer}</dd></div>
-              <div><dt>เริ่มจาก</dt><dd>{site.offer}</dd></div>
+              <div><dt>สำหรับใคร</dt><dd><LangText text={site.buyer} /></dd></div>
+              <div><dt>เริ่มจาก</dt><dd><LangText text={site.offer} /></dd></div>
               <div><dt>สถานะ</dt><dd>{readiness.label}</dd></div>
             </dl>
             <h1><LangText text={site.promise} /></h1>
@@ -46,22 +46,22 @@ export default function HomePage() {
               {locked ? <span className="status-badge">ยังไม่เปิดรับงาน</span> : null}
             </div>
             {/* No portfolio link here: the authorization block below holds the page's one link to it (pSEO plan). */}
-            {locked ? <p className="locked-note">{site.fit}</p> : null}
-            <Link className="pseo-home-link" href={servicePath}>ดู service page <span aria-hidden="true">↗</span></Link>
+            {locked ? <p className="locked-note"><LangText text={site.fit} /></p> : null}
+            <Link className="pseo-home-link" href={servicePath}>ดูรายละเอียดบริการ <span aria-hidden="true">↗</span></Link>
           </div>
 
           <figure className="brief-encl">
             <span className="brief-encl-tag" lang="en">ENCL. A</span>
             <HeroArt />
-            <figcaption className="artifact-caption" lang="en">{site.design.artifactCaption}</figcaption>
+            <figcaption className="artifact-caption"><LangText text={site.design.artifactCaption} /></figcaption>
           </figure>
 
           <section className="brief-para" aria-labelledby="brief-situation">
             <span className="brief-num" aria-hidden="true">1.</span>
             <div>
               <p className="brief-tag" lang="en">SITUATION</p>
-              <h2 id="brief-situation">โจทย์ที่ต้องทำให้เห็นชัด</h2>
-              <p className="brief-body">{site.problem}</p>
+              <h2 id="brief-situation">โจทย์ของคุณ</h2>
+              <p className="brief-body"><LangText text={site.problem} /></p>
             </div>
           </section>
 
@@ -69,8 +69,8 @@ export default function HomePage() {
             <span className="brief-num" aria-hidden="true">2.</span>
             <div>
               <p className="brief-tag" lang="en">MISSION</p>
-              <h2 id="brief-mission">{site.offer}</h2>
-              <p className="brief-body">{site.offerDetail}</p>
+              <h2 id="brief-mission"><LangText text={site.offer} /></h2>
+              <p className="brief-body"><LangText text={site.offerDetail} /></p>
             </div>
           </section>
 
@@ -78,13 +78,13 @@ export default function HomePage() {
             <span className="brief-num" aria-hidden="true">3.</span>
             <div>
               <p className="brief-tag" lang="en">TASKING</p>
-              <h2 id="brief-tasking">ขอบเขตตั้งต้น</h2>
+              <h2 id="brief-tasking">เรื่องที่ครอบคลุม</h2>
               <ol className="brief-tasks">
-                {site.scope.map((item, index) => <li key={item}><span aria-hidden="true">3.{String.fromCharCode(97 + index)}</span><strong><LangText text={item} /></strong></li>)}
+                {site.scopeLabels.map((item, index) => <li key={item}><span aria-hidden="true">3.{String.fromCharCode(97 + index)}</span><strong><LangText text={item} /></strong></li>)}
               </ol>
               <dl className="brief-terms">
-                <div><dt>สิ่งที่ต้อง build</dt><dd>{site.asset}</dd></div>
-                <div><dt>fit ตอนนี้</dt><dd>{site.fit}</dd></div>
+                <div><dt>สิ่งที่จะได้</dt><dd><LangText text={pseoService.deliverables.join(' · ')} /></dd></div>
+                <div><dt>ตอนนี้</dt><dd><LangText text={site.fit} /></dd></div>
               </dl>
             </div>
           </section>
@@ -93,14 +93,14 @@ export default function HomePage() {
             <span className="brief-num" aria-hidden="true">4.</span>
             <div>
               <p className="brief-tag" lang="en">EXECUTION</p>
-              <h2 id="flow-title">ขั้นตอนทำงาน</h2>
+              <h2 id="flow-title">เริ่มอย่างไร</h2>
               <FlowDiagram spec={serviceFlow} ariaLabel={`${site.offer}: ${pseoService.workflow.join(' → ')}`} />
             </div>
           </section>
 
           <section id="readiness" className="brief-auth" aria-labelledby="brief-auth-title">
             <p className="brief-tag" lang="en">5. AUTHORIZATION</p>
-            <h2 id="brief-auth-title">สถานะที่พูดได้ตรง ๆ</h2>
+            <h2 id="brief-auth-title">ตอนนี้เปิดรับงานหรือยัง</h2>
             <p className="brief-body">หน้านี้เป็นตัวอย่างแนวคิดบริการ ยังไม่มีแบบฟอร์มรับงานและไม่เก็บข้อมูลลูกค้า</p>
             <div className="readiness-note">
               <strong>{readiness.label}</strong>
@@ -114,7 +114,7 @@ export default function HomePage() {
       </main>
 
       <p className="brief-banner brief-banner-end" lang="en"><span>END OF BRIEF</span></p>
-      <footer className="site-footer brief-footer"><span>SE / {site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
+      <footer className="site-footer brief-footer"><span>{site.name}</span><span>ตัวอย่างบริการ · ไม่มีชื่อหรือผลงานลูกค้า</span><SiteLinks /></footer>
     </div>
   );
 }

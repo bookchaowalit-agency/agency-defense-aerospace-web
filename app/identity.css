@@ -39,6 +39,8 @@
 /* Enclosure: the mission plot. */
 .brief-encl { margin-left: calc(-1 * clamp(0px, 4vw, 56px)); }
 .def-art svg { display: block; width: 100%; height: auto; }
+.def-wp-list { display: none; margin: 0; padding: 8px 12px; list-style: none; background: var(--olive-deep); border: 1px solid var(--line); border-top: 0; font-size: 14px; line-height: 1.6; }
+.def-wp-list span { display: inline-block; min-width: 46px; color: var(--accent-text); font-family: var(--mono); }
 .def-plot { fill: var(--olive-deep); stroke: var(--line); }
 .def-grid { stroke: #24302a; stroke-width: 1; }
 .def-ring { fill: none; stroke: #4e5d51; stroke-width: 1.2; }
@@ -60,4 +62,5 @@
   .brief-para { grid-template-columns: minmax(0, 1fr); }
   .brief-num { width: 46px; height: 34px; margin-bottom: 10px; font-size: 17px; }
   .def-art text { display: none; }
+  .def-wp-list { display: block; }
 }

@@ -3,20 +3,27 @@ export const site = {
   "slug": "defense-aerospace",
   "name": "Defense & Aerospace",
   "thaiName": "กลาโหมและอวกาศ",
-  "buyer": "Sovereign buyer, critical-system operator และ aerospace venture",
-  "promise": "สนับสนุนระบบสำคัญที่ต้องการความน่าเชื่อถือ ความปลอดภัย และการอนุญาตเฉพาะทาง",
-  "problem": "ระบบสำคัญต้องผ่าน authorization, assurance และ security boundary เฉพาะทาง",
-  "offer": "Critical-systems assurance map (future)",
-  "offerDetail": "วาง assurance, security และ authorization boundary ภายใต้ข้อกำหนดที่อนุญาต",
-  "fit": "หน้า portfolio สำหรับความสามารถในอนาคต ยังไม่มีงานจัดหาอาวุธหรือภารกิจที่ต้องมี authorization",
-  "cta": "ดู future capability",
+  "buyer": "หน่วยงานรัฐ ผู้ดูแลระบบสำคัญ และธุรกิจการบินและอวกาศ",
+  "promise": "รู้ว่าระบบสำคัญของคุณต้องผ่านเงื่อนไขอะไรก่อนเริ่ม",
+  "problem": "ระบบสำคัญเริ่มงานได้ต่อเมื่อได้รับอนุญาต ผ่านการตรวจความน่าเชื่อถือ และมีขอบเขตความปลอดภัยชัดเจน",
+  "offer": "แผนที่เงื่อนไขของระบบสำคัญ (แผนในอนาคต)",
+  "offerDetail": "รวมเรื่องการอนุญาต ความปลอดภัย และหลักฐานที่ต้องมีไว้ในแผนเดียว ทำเฉพาะภายใต้ข้อกำหนดที่อนุญาต",
+  "fit": "เป็นบริการที่วางแผนไว้ในอนาคต ยังไม่มีงานจัดหาอาวุธ หรือภารกิจที่ต้องได้รับอนุญาตเป็นการเฉพาะ",
+  "cta": "ดูแนวคิดบริการ",
   "scope": [
     "Aerospace",
     "Critical systems",
     "Sovereign technology",
     "Mission assurance"
   ],
-  "asset": "Critical technology · sovereign relationships · protected IP",
+  // Thai wording for the pages. `scope` above stays ASCII: the social card font has no Thai glyphs.
+  "scopeLabels": [
+    "อากาศยานและอวกาศ",
+    "ระบบสำคัญ",
+    "เทคโนโลยีที่ประเทศดูแลเอง",
+    "ความน่าเชื่อถือของภารกิจ"
+  ],
+  "asset": "เทคโนโลยีสำคัญ ความร่วมมือกับภาครัฐ และทรัพย์สินทางปัญญาที่ได้รับการคุ้มครอง",
   "stage": "P3",
   "status": "locked",
   "design": {
@@ -26,8 +33,8 @@ export const site = {
     "motif": "missionbrief",
     "world": "Mission assurance brief",
     "material": "slate / olive / authorization red",
-    "thesis": "ทำ assurance, security และ authorization boundary ให้ระบบสำคัญเห็นเงื่อนไขก่อนเริ่ม",
-    "artifactCaption": "Future capability preview — no weapons procurement or unauthorized mission work.",
+    "thesis": "ดูเรื่องการอนุญาต ความปลอดภัย และหลักฐานให้ครบ ก่อนลงมือ",
+    "artifactCaption": "ภาพแนวคิดของบริการในอนาคต ไม่มีงานจัดหาอาวุธ หรือภารกิจที่ไม่ได้รับอนุญาต",
     "colors": {
       "bg": "#1b2521",
       "ink": "#edf0df",
