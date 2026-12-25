@@ -20,7 +20,7 @@ const CX = 170;
 const CY = 220;
 
 export function HeroArt() {
-  const scope = site.scope.slice(0, 4);
+  const scope = site.scopeLabels.slice(0, 4);
   const ticks = Array.from({ length: 36 }, (_, index) => index * 10);
   const waypoints = [
     { x: 205, y: 168 },
@@ -67,6 +67,10 @@ export function HeroArt() {
           <text x="75" y="64" textAnchor="middle" className="def-stamp-text">ASSURANCE</text>
         </g>
       </svg>
+      {/* Phones hide the text inside the plot, so the waypoints are named here. */}
+      <ol className="def-wp-list">
+        {site.scopeLabels.slice(0, 4).map((label, index) => <li key={label}><span>{`WP-${index + 1}`}</span>{label}</li>)}
+      </ol>
     </div>
   );
 }

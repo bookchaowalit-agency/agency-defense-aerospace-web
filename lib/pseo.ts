@@ -21,30 +21,30 @@ export type PseoService = Readonly<{
 export const pseoService: PseoService = {
   "kind": "service",
   "slug": "critical-systems-assurance-map",
-  "name": "Critical-systems assurance map (future)",
-  "title": "Critical-Systems Assurance Map สำหรับงานกลาโหมและอวกาศ",
-  "description": "วาง assurance, security และ authorization boundary ภายใต้ข้อกำหนดที่อนุญาต",
-  "intent": "ต้องการจัดโครงสร้าง assurance และ security boundary ของระบบสำคัญก่อนเริ่มงานที่ต้อง authorization",
-  "buyer": "Sovereign buyer, critical-system operator และ aerospace venture",
-  "context": "เป็น future capability สำหรับ assurance map ยังไม่มีงานจัดหาอาวุธ ภารกิจลับ หรือการเข้าถึงระบบโดยไม่มี authorization",
+  "name": "แผนที่เงื่อนไขของระบบสำคัญ (แผนในอนาคต)",
+  "title": "แผนที่เงื่อนไขก่อนเริ่มระบบสำคัญ ด้านกลาโหมและอวกาศ",
+  "description": "รวมเรื่องการอนุญาต ความปลอดภัย และหลักฐานที่ต้องมีไว้ในแผนเดียว ทำเฉพาะภายใต้ข้อกำหนดที่อนุญาต",
+  "intent": "ต้องการรู้ว่าระบบสำคัญต้องผ่านการอนุญาตและข้อกำหนดความปลอดภัยอะไร ก่อนเริ่มงาน",
+  "buyer": "หน่วยงานรัฐ ผู้ดูแลระบบสำคัญ และธุรกิจอวกาศ",
+  "context": "เป็นบริการที่วางแผนไว้ในอนาคต ยังไม่มีงานจัดหาอาวุธ ภารกิจลับ หรือการเข้าถึงระบบโดยไม่ได้รับอนุญาต",
   "workflow": [
-    "ยืนยัน mission/system scope และ authorization",
-    "ทำ assurance claim, dependency และ evidence map",
-    "กำหนด security, export และ supplier boundary",
-    "ส่ง review pack ให้ critical-system owner และ authorized partner"
+    "ยืนยันว่าจะดูระบบไหน ภารกิจใด และใครอนุญาต",
+    "เขียนว่าต้องพิสูจน์อะไร ต้องพึ่งอะไร และมีหลักฐานอะไร",
+    "กำหนดขอบเขตเรื่องความปลอดภัย การส่งออก และผู้จำหน่าย",
+    "ส่งชุดเอกสารให้เจ้าของระบบและพันธมิตรที่ได้รับอนุญาตตรวจ"
   ],
   "deliverables": [
-    "system/mission boundary",
-    "assurance และ evidence register",
-    "security/export/authorization question map",
-    "authorized handoff plan"
+    "ขอบเขตของระบบและภารกิจ",
+    "ทะเบียนข้อที่ต้องพิสูจน์และหลักฐาน",
+    "รายการคำถามเรื่องความปลอดภัย การส่งออก และการอนุญาต",
+    "แผนส่งต่องานให้ผู้ที่ได้รับอนุญาต"
   ],
   "evidence": [
-    "ไม่อ้าง clearance, defense contract, mission outcome หรือ compliance approval",
-    "ไม่รับข้อมูลลับหรือ technical detail ที่มีข้อจำกัดการส่งออกผ่าน public site",
-    "งานจริงต้องอยู่ภายใต้ authorization และผู้เชี่ยวชาญเฉพาะทาง"
+    "ไม่อ้างชั้นความลับ สัญญากลาโหม ผลภารกิจ หรือการรับรองว่าผ่านข้อกำหนด",
+    "ไม่รับข้อมูลลับหรือรายละเอียดเทคนิคที่จำกัดการส่งออกผ่านเว็บสาธารณะ",
+    "งานจริงต้องได้รับอนุญาตและมีผู้เชี่ยวชาญเฉพาะทาง"
   ],
-  "readiness": "ต้องมี critical-systems lead, authorization/security reviewer, data/export boundary และ partner approval ก่อนเปิด inquiry",
+  "readiness": "ก่อนเปิดรับงาน ต้องมีผู้นำด้านระบบสำคัญ ผู้ตรวจด้านการอนุญาตและความปลอดภัย ขอบเขตข้อมูลและการส่งออก และการอนุมัติจากพันธมิตร",
   "agencySlug": "defense-aerospace",
   "agencyName": "Defense & Aerospace",
   "agencyThaiName": "กลาโหมและอวกาศ",
